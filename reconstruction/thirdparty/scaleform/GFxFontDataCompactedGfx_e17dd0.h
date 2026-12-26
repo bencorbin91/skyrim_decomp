@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxFontDataCompactedGfx, GFxFontDataCompactedGfx::~GFxFontDataCompactedGfx: CRASHLOGGER_PDB(59818@2026.10.24)
 // GArray, GArray::data, size, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxFontBase, CompactedFont, CompactedGlyphProvider, name, unk18, textureGlyphData, fontData, glyphs, provider, decoder, unk08, unk10, scratch, unk80, unk88, unk90, a_data: GUESS(low)
+// GFxFontBase, CompactedFont, CompactedGlyphProvider, name, unk18, textureGlyphData, fontData, glyphs, provider, decoder, unk08, unk10, scratch, unk40, unk48, unk50, a_data: GUESS(low)
 // GRefCountNTSImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -26,18 +26,17 @@ public:
     std::uint64_t capacity;  // 10
 };
 
-// What every font starts with: its name and the textures of its glyphs, if it has some.
+// What every font starts with.
 class GFxFontBase : public GRefCountImpl
 {
 public:
-    GFxFontBase() : name(nullptr), unk18(0), textureGlyphData(nullptr) {}
+    GFxFontBase() : name(nullptr), unk18(0) {}
     ~GFxFontBase() override;  // 00
 
-    char* name;                          // 10
-    std::uint64_t unk18;                 // 18
-    GRefCountNTSImpl* textureGlyphData;  // 20
+    char* name;           // 10
+    std::uint64_t unk18;  // 18
 };
-static_assert(sizeof(GFxFontBase) == 0x28, "GFxFontBase size");
+static_assert(sizeof(GFxFontBase) == 0x20, "GFxFontBase size");
 
 // Reads glyphs out of the packed font data.
 struct CompactedFont
@@ -59,8 +58,11 @@ public:
     ~CompactedGlyphProvider() override;  // 00
 
     CompactedFont decoder;  // 10
+    std::uint64_t unk40;    // 40
+    std::uint64_t unk48;    // 48
+    std::uint64_t unk50;    // 50
 };
-static_assert(sizeof(CompactedGlyphProvider) == 0x40, "CompactedGlyphProvider size");
+static_assert(sizeof(CompactedGlyphProvider) == 0x58, "CompactedGlyphProvider size");
 
 // A font whose glyphs stay packed in one block of memory. Partial: other units of the font classes keep their own declarations.
 class GFxFontDataCompactedGfx : public GFxFontBase
@@ -69,11 +71,10 @@ public:
     GFxFontDataCompactedGfx();            // compared: 0xe17dd0
     ~GFxFontDataCompactedGfx() override;  // 00
 
-    GArray<std::uint8_t> fontData;    // 28
-    CompactedGlyphProvider provider;  // 40
-    std::uint64_t unk80;              // 80
-    std::uint64_t unk88;              // 88
-    std::uint64_t unk90;              // 90
+    GRefCountNTSImpl* textureGlyphData;  // 20; the textures of the glyphs, if the font has some
+    GArray<std::uint8_t> fontData;       // 28
+    CompactedGlyphProvider provider;     // 40
 };
+static_assert(offsetof(GFxFontDataCompactedGfx, textureGlyphData) == 0x20, "GFxFontDataCompactedGfx::textureGlyphData offset");
 static_assert(offsetof(GFxFontDataCompactedGfx, provider) == 0x40, "GFxFontDataCompactedGfx::provider offset");
 static_assert(sizeof(GFxFontDataCompactedGfx) == 0x98, "GFxFontDataCompactedGfx size");

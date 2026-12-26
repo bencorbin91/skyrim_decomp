@@ -7,6 +7,7 @@
 
 // Starts without font data; the glyph provider reads from this font's own block.
 GFxFontDataCompactedGfx::GFxFontDataCompactedGfx() :
+    textureGlyphData(nullptr),
     provider(fontData)
 {
 }

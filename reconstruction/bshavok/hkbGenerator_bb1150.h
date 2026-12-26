@@ -8,7 +8,7 @@
 // hkbGeneratorOutput: CRASHLOGGER_PDB(59818@2026.10.24)
 // TrackIndex, kWorldFromModel, kExtractedMotion, kPose, a_infoOut, hkbNodeInfo: GUESS(low)
 // ChildInfo, ChildrenInfo, TrackHeader, Tracks, capacity, numData, dataOffset, elementSizeBytes, onFraction, numBytes, numTracks: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names only
-// GetChildren, CachedBindable, node, children, bindable, unk08, unk0A, a_flags, a_children, a_activeChildrenOutput, a_output, a_bindable, tracks, unk0C, unk18, unk23, headers, type, enable, Unk_17, hkbModifier::Unk_18: GUESS(low)
+// GetChildren, CachedBindable, node, children, bindable, unk08, isActivationKnown, a_flags, a_children, a_activeChildrenOutput, a_output, a_bindable, tracks, unk0C, unk18, unk23, headers, type, enable, Unk_17, hkbModifier::Unk_18: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -102,18 +102,18 @@ static_assert(sizeof(hkbContext) == 0x50, "hkbContext size");
 // One child that a node reports.
 struct ChildInfo
 {
-    hkbNode*     node;      // 00
-    std::uint8_t unk08[2];  // 08
-    bool         unk0A;     // 0A; true when only active children were asked for
+    hkbNode*     node;               // 00
+    std::uint8_t unk08[2];           // 08
+    bool         isActivationKnown;  // 0A; true when only active children were asked for
 };
 static_assert(sizeof(ChildInfo) == 0x10, "the element size handed to the array growth");
 
 // Where a node reports its children.
 struct ChildrenInfo
 {
-    hkArray<ChildInfo>* children;  // 00
-    std::uint8_t        unk08[2];  // 08
-    bool                unk0A;     // 0A; true when only active children were asked for
+    hkArray<ChildInfo>* children;           // 00
+    std::uint8_t        unk08[2];           // 08
+    bool                isActivationKnown;  // 0A; true when only active children were asked for
 };
 
 // The tracks that a generator writes: a header, one entry for each track, then the data.
@@ -252,6 +252,7 @@ public:
 static_assert(sizeof(hkbModifier) == 0x50, "hkbModifier size");
 
 // The bindings between the members of one bindable and the variables of the graph.
+// The layout is the CrashLogger one; the guesses in unmapped/support/hkbVariableBindingSet_aff980.h name some members differently.
 class hkbVariableBindingSet : public hkReferencedObject
 {
 public:

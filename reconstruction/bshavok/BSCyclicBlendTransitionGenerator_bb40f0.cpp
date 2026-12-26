@@ -20,13 +20,13 @@ void BSCyclicBlendTransitionGenerator::GetChildren(std::uint32_t a_flags, Childr
     const bool onlyActive = (a_flags & kActiveOnly) != 0;
     if (generator) {
         a_children.children->_data[0].node = generator;
-        a_children.children->_data[0].unk0A = onlyActive;
+        a_children.children->_data[0].isActivationKnown = onlyActive;
     }
     if (mode == Mode::kBlending && blendGenerator) {
         a_children.children->_data[1].node = blendGenerator;
-        a_children.children->_data[1].unk0A = onlyActive;
+        a_children.children->_data[1].isActivationKnown = onlyActive;
     }
-    a_children.unk0A = onlyActive;
+    a_children.isActivationKnown = onlyActive;
 }
 
 // Moves the blend on. When it starts or ends, the active nodes of the graph have to be collected again.

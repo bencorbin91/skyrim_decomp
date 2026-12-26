@@ -15,7 +15,7 @@ GFxFontCacheManager::GFxFontCacheManager(const GlyphTextureParams& a_params, boo
     unk35(false),
     unk38(1.0F),
     vectorParams(0x200, 0.3F, 0.055F, 0.01F, 1),
-    cache(nullptr)
+    fontCache(nullptr)
 {
     CreateCache(a_params, a_debugHeap);
 }
@@ -27,7 +27,7 @@ GFxFontCacheManager::GFxFontCacheManager(bool a_enableDynamicCache, bool a_debug
     unk35(false),
     unk38(1.0F),
     vectorParams(0x200, 0.28F, 0.055F, 0.01F, 1),
-    cache(nullptr)
+    fontCache(nullptr)
 {
     CreateCache(GlyphTextureParams(), a_debugHeap);
 }
